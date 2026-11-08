@@ -4,7 +4,7 @@
 
 **Hanging punctuation** nudges marks smaller than a letter — opening quotes, commas, dashes, periods — slightly past the edge of a text block, so the *letters*, not the punctuation, hold a clean optical margin. It's what fine book typesetting does to make a column edge look straight.
 
-CSS `hanging-punctuation` is Safari-only, uses hard-coded character tables, and gives no control over hang amount, threshold, or which characters hang. Optical Margin measures each punctuation character's actual width in the rendered font — not a lookup table — and hangs a set fraction of it into the margin with a negative margin. How far each mark hangs is an option; the set of marks that hang is built in. Works in every browser, with every font.
+Native CSS `hanging-punctuation` has uneven browser support and specific first- and last-line semantics. Optical Margin also handles eligible internal Latin lines: it measures each mark's advance in the rendered font and applies an adjustable fraction with a negative margin. The supported character sets are built in. Advance width is a measurement, not a font-independent answer to how far a mark should hang; inspect the result in your typeface and target browser.
 
 ![The same justified paragraph twice, with a red guide line on each edge of the column and identical line breaks. Top, without optical margin: the opening quotes of lines one and four sit inside the left guide, so their first letters are indented. Bottom, with optical margin: those two quotes hang outside the left guide so the letters T and S sit on it, and a dash and a period at the ends of lines two and three hang outside the right guide.](https://raw.githubusercontent.com/over-punch/OpticalMargin/main/assets/hero-before-after.png?v=2)
 
@@ -184,7 +184,7 @@ Words that begin with an opening mark or end with a closing mark are wrapped who
 Optical Margin is a presentation transform that keeps the readable text and markup as they are:
 
 - The injected spans carry no semantics, and no line breaks are added. Nothing is animated.
-- A link or emphasis that wraps across lines stays one element, so a screen reader announces one link. (Checked in the DOM: one `<a>`, the same node. Not tested with a screen reader.)
+- A link or emphasis that wraps across lines stays one element. The DOM check confirms the same `<a>` node and its listeners; screen-reader announcements have not been tested.
 - Copy-paste gives the original text, reflowing as one paragraph (the selected text of a paragraph is identical before and after, checked by `npm run measure`).
 - In right-to-left text the hang is on the correct side: an opening quotation mark at the start of an RTL line hangs past the right edge (checked with one Hebrew paragraph; Hebrew and Arabic punctuation itself is not in the sets, see [Limits](#limits)).
 - On `OpticalMarginText`, `aria-label` and all other HTML attributes pass through to the root element unchanged.
