@@ -6,21 +6,21 @@ import SiteHeader from "../components/SiteHeader"
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
-	title: "Optical Margin — Font-metric hanging punctuation, cross-browser",
+	title: "Optical Margin — Tunable punctuation hanging",
 	icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
-	description: "Font-metric hanging punctuation for every browser. Measures each punctuation mark in the rendered font and hangs it into the margin — not a lookup table. Works with any font.",
+	description: "Adjustable punctuation hanging for eligible Latin line edges. Measured character advances and authored fractions; inspect the specimen and its limits.",
 	keywords: ["optical margin", "hanging punctuation", "typography", "TypeScript", "npm", "cross browser"],
 	openGraph: {
-		title: "Optical Margin — Font-metric hanging punctuation, cross-browser",
-		description: "Hanging punctuation that actually works — measured from font data, not guessed from lookup tables.",
+		title: "Optical Margin — Tunable punctuation hanging",
+		description: "Adjustable punctuation hanging for eligible Latin line edges. Measured character advances and authored fractions; inspect the specimen and its limits.",
 		url: "https://opticalmargin.com",
 		siteName: "Optical Margin",
 		type: "website",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Optical Margin — hanging punctuation for every browser",
-		description: "Measures each punctuation mark in the rendered font and applies optical hanging margins — works with any font, no lookup tables.",
+		title: "Optical Margin — Tunable punctuation hanging",
+		description: "Adjustable punctuation hanging for eligible Latin line edges. Measured character advances and authored fractions; inspect the specimen and its limits.",
 		site: "@liiift_studio",
 		creator: "@liiift_studio",
 	},
@@ -35,7 +35,7 @@ const jsonLd = {
 	"name": "Optical Margin",
 	"operatingSystem": "Any (browser-based)",
 	"applicationCategory": "DeveloperApplication",
-	"description": "Font-metric hanging punctuation for every browser. Measures each punctuation mark in the rendered font and hangs it into the margin — works with any font.",
+	"description": "Adjustable punctuation hanging for eligible Latin line edges. Measured character advances and authored fractions; inspect the specimen and its limits.",
 	"url": "https://opticalmargin.com",
 	"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
 }
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 				/>
 			</head>
 			<body className="min-h-full flex flex-col">
-				<SiteHeader current="opticalMargin" githubUrl="https://github.com/over-punch/OpticalMargin" />{children}</body>
+				<SiteHeader sections={[{ label: "Demo", href: "/#demo" }, { label: "Paper", href: "/paper" }, { label: "Talk", href: "/talk" }]} current="opticalMargin" githubUrl="https://github.com/over-punch/OpticalMargin" />{children}</body>
 		</html>
 	)
 }

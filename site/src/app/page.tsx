@@ -1,3 +1,4 @@
+import ResearchNav from "../components/talk/ResearchNav"
 import Demo from "@/components/Demo"
 import Hero from "@/components/Hero"
 import CodeBlock from "@/components/CodeBlock"
@@ -13,22 +14,29 @@ export default function Home() {
 			{/* Hero */}
 			<Hero
 				eyebrow="optical margin alignment"
-				title={[{ text: "Hang it right." }, { text: "Every font.", italic: true, subtle: true }]}
+				title={[{ text: "Let punctuation hang." }, { text: "Keep the text flowing.", italic: true, subtle: true }]}
 				install="@overpunch/opticalmargin"
 				github="https://github.com/over-punch/OpticalMargin"
 				tech={["TypeScript", "Font-metric measurement", "Cross-browser"]}
 			>
 				<p className="text-base leading-relaxed max-w-lg">
-					CSS <code className="text-xs font-mono">hanging-punctuation</code> is Safari-only and gives no control over how far a mark hangs. Optical Margin measures each punctuation character&rsquo;s width in the rendered font and hangs a set fraction of it into the margin. Works in every browser, with every font.
+					Native <code className="text-xs font-mono">hanging-punctuation</code> has uneven browser support and specific first- and last-line behavior. Optical Margin offers adjustable punctuation hanging on eligible internal lines too. It measures character advances and applies a fraction; you decide whether the result suits the typeface. Tested cases and limits are documented below.
 				</p>
 			</Hero>
 
 			{/* Demo */}
-			<section className="w-full max-w-2xl lg:max-w-5xl flex flex-col gap-4">
+			<section id="demo" className="scroll-mt-28 sm:scroll-mt-20 w-full max-w-2xl lg:max-w-5xl flex flex-col gap-4">
 				<h2 className="text-xs uppercase tracking-[0.18em] font-medium text-muted">Live demo — toggle the hangs, change the alignment, resize the column</h2>
 				<div className="rounded-xl -mx-6 px-6 sm:-mx-8 sm:px-8 py-8" style={{ background: "var(--panel)", overflow: 'visible' }}>
 					<Demo />
 				</div>
+			</section>
+
+			<section id="research" className="scroll-mt-28 sm:scroll-mt-20 w-full max-w-2xl lg:max-w-5xl flex flex-col gap-5">
+				<h2 className="text-xs uppercase tracking-[0.18em] text-muted">Research</h2>
+				<p className="text-2xl" style={{ fontFamily: 'var(--font-merriweather), serif' }}>Which Margin Are We Aligning?</p>
+				<p className="max-w-2xl leading-relaxed">Native CSS and manual indents first; then a real internal-line quote in Chromium. A bounded case study of measured advances and author judgment.</p>
+				<ResearchNav />
 			</section>
 
 			{/* Explanation */}
@@ -37,7 +45,7 @@ export default function Home() {
 				<div className="prose-grid grid grid-cols-1 sm:grid-cols-2 gap-12 text-sm leading-relaxed">
 					<div className="flex flex-col gap-3">
 						<p className="font-semibold text-base">hanging-punctuation is incomplete</p>
-						<p>The CSS property is Safari-only. It doesn&rsquo;t let you control hang amount, threshold, or which characters hang: a fixed list of marks hangs by its whole width, in every font.</p>
+						<p>The CSS property describes eligible edges and punctuation with keywords. It does not expose a numeric hang fraction or a threshold, and its first/last rules do not request general Latin internal-line alignment. Prefer native CSS when its semantics and browser support meet the design.</p>
 					</div>
 					<div className="flex flex-col gap-3">
 						<p className="font-semibold text-base">Font-metric measurement</p>
@@ -130,6 +138,7 @@ removeOpticalMargin(el, original)`} />
 				</div>
 			</section>
 
+			<div id="ports" className="w-full flex justify-center scroll-mt-28 sm:scroll-mt-20">
 			<PortsSection
 				npm="@overpunch/opticalmargin"
 				bundle="opticalmargin"
@@ -137,6 +146,7 @@ removeOpticalMargin(el, original)`} />
 				framerComponent="OpticalMargin"
 				repo="over-punch/OpticalMargin"
 			/>
+			</div>
 
 			<SiteFooter current="opticalMargin" npmVersion={version} siteVersion={siteVersion} />
 

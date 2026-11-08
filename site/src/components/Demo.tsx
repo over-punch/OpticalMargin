@@ -5,7 +5,8 @@ import { useState, useEffect, useDeferredValue, useCallback } from "react"
 import { useMediaQuery, useClientValue } from "@/lib/clientValue"
 import { OpticalMarginText } from "@overpunch/opticalmargin"
 
-const SAMPLE = `“The best typography,” wrote Jan Tschichold, “is invisible — it disappears into the reading.” That is the paradox of the craft: the more perfectly it is executed, the less it is noticed. Every margin matters. Every spacing decision carries weight. “A quotation mark at the start of a line should hang,” Bringhurst insists, “so that the letter, not the punctuation, holds the optical edge.” The same applies to commas, dashes, periods — any mark smaller than a full letter. Hung correctly, the margin reads as a clean vertical. Left flush, it creates a slight indent that the eye registers as misalignment, even when the reader cannot name what bothers them. “It is a small thing,” one might say — but in typography, every small thing is the thing.`
+// Original specimen text written for this demo; its dialogue is not a historical quotation.
+const SAMPLE = `“Start with the text box,” the editor suggests, “then look at what the letters actually draw.” The guide marks the measured edge. A small opening quote can sit inside that edge and leave the following letter farther in. “Try a narrower column.” The browser wraps the words again, and a different quotation may now start an internal line. “Should this mark hang farther?” That is a design choice: the same fraction can look different in another typeface. Compare the opening marks with commas and full stops at the other edge. “Now switch the alignment.” A ragged edge does not supply the same reference as an aligned one. These sentences are a specimen for experimenting with punctuation; they do not establish a preferred amount or a reading benefit.`
 
 // Hoisted to module scope — stable reference, no per-render allocation
 const SAMPLE_STYLE: React.CSSProperties = {
